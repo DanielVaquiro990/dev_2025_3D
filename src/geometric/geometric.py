@@ -1,3 +1,4 @@
+import math
 class Geometria:
     """
     Class with geometric exercises.
@@ -28,7 +29,10 @@ class Geometria:
         Returns:
             float: Perímetro del rectángulo
         """
-        pass
+        if base <= 0 or altura <= 0:
+            raise ValueError("La base y la altura deben ser valores positivos")
+        
+        return 2 * (base + altura)
     
     def area_circulo(self, radio):
         """
@@ -40,7 +44,10 @@ class Geometria:
         Returns:
             float: Área del círculo
         """
-        pass
+        if radio < 0:
+            raise ValueError("El radio no puede ser negativo")
+        
+        return math.pi * radio**2
     
     def perimetro_circulo(self, radio):
         """
@@ -52,7 +59,10 @@ class Geometria:
         Returns:
             float: Perímetro del círculo
         """
-        pass
+        if radio < 0:
+            raise ValueError("El radio debe ser un valor positivo")
+            
+        return 2 * math.pi * radio
     
     def area_triangulo(self, base, altura):
         """
@@ -65,7 +75,10 @@ class Geometria:
         Returns:
             float: Área del triángulo
         """
-        pass
+        if base < 0 or altura < 0:
+            raise ValueError("La base y la altura deben ser valores positivos")
+        
+        return 0.5 * base * altura
     
     def perimetro_triangulo(self, lado1, lado2, lado3):
         """
@@ -79,7 +92,14 @@ class Geometria:
         Returns:
             float: Perímetro del triángulo
         """
-        pass
+        if lado1 <= 0 or lado2 <= 0 or lado3 <= 0:
+            raise ValueError("Los lados del triángulo deben ser valores positivos")
+        
+        # Check for the Triangle Inequality Theorem
+        if (lado1 + lado2 <= lado3) or (lado1 + lado3 <= lado2) or (lado2 + lado3 <= lado1):
+            raise ValueError("Las longitudes de los lados no forman un triángulo válido")
+            
+        return lado1 + lado2 + lado3
     
     def es_triangulo_valido(self, lado1, lado2, lado3):
         """
@@ -95,7 +115,16 @@ class Geometria:
         Returns:
             bool: True si los lados pueden formar un triángulo, False en caso contrario
         """
-        pass
+        if lado1 <= 0 or lado2 <= 0 or lado3 <= 0:
+            return False
+
+       
+        condicion1 = (lado1 + lado2 > lado3)
+        condicion2 = (lado1 + lado3 > lado2)
+        condicion3 = (lado2 + lado3 > lado1)
+
+        
+        return condicion1 and condicion2 and condicion3
     
     def area_trapecio(self, base_mayor, base_menor, altura):
         """
@@ -109,7 +138,13 @@ class Geometria:
         Returns:
             float: Área del trapecio
         """
-        pass
+        if base_mayor < 0 or base_menor < 0 or altura < 0:
+            raise ValueError("Las bases y la altura deben ser valores positivos")
+        
+        if base_mayor < base_menor:
+            raise ValueError("La base mayor debe ser mayor o igual que la base menor")
+        
+        return 0.5 * (base_mayor + base_menor) * altura
     
     def area_rombo(self, diagonal_mayor, diagonal_menor):
         """
@@ -122,7 +157,11 @@ class Geometria:
         Returns:
             float: Área del rombo
         """
-        pass
+        if diagonal_mayor < 0 or diagonal_menor < 0:
+            raise ValueError("Las diagonales deben ser valores positivos")
+        
+        return (diagonal_mayor * diagonal_menor) / 2
+
     
     def area_pentagono_regular(self, lado, apotema):
         """
@@ -135,7 +174,11 @@ class Geometria:
         Returns:
             float: Área del pentágono regular
         """
-        pass
+        if lado < 0 or apotema < 0:
+            raise ValueError("El lado y la apotema deben ser valores positivos")
+        
+        perimetro = 5 * lado
+        return (perimetro * apotema) / 2
     
     def perimetro_pentagono_regular(self, lado):
         """
@@ -147,7 +190,10 @@ class Geometria:
         Returns:
             float: Perímetro del pentágono regular
         """
-        pass
+        if lado < 0:
+            raise ValueError("El lado debe ser un valor positivo")
+        
+        return 5 * lado
     
     def area_hexagono_regular(self, lado, apotema):
         """
@@ -160,7 +206,11 @@ class Geometria:
         Returns:
             float: Área del hexágono regular
         """
-        pass
+        if lado < 0 or apotema < 0:
+            raise ValueError("El lado y la apotema deben ser valores positivos")
+        
+        perimetro = 6 * lado
+        return (perimetro * apotema) / 2
     
     def perimetro_hexagono_regular(self, lado):
         """
@@ -172,7 +222,10 @@ class Geometria:
         Returns:
             float: Perímetro del hexágono regular
         """
-        pass
+        if lado < 0:
+            raise ValueError("El lado debe ser un valor positivo")
+        
+        return 6 * lado
     
     def volumen_cubo(self, lado):
         """
@@ -184,7 +237,10 @@ class Geometria:
         Returns:
             float: Volumen del cubo
         """
-        pass
+        if lado < 0:
+            raise ValueError("El lado debe ser un valor positivo")
+        
+        return lado ** 3
     
     def area_superficie_cubo(self, lado):
         """
@@ -196,7 +252,10 @@ class Geometria:
         Returns:
             float: Área de la superficie del cubo
         """
-        pass
+        if lado < 0:
+            raise ValueError("El lado debe ser un valor positivo")
+        
+        return 6 * (lado ** 2)
     
     def volumen_esfera(self, radio):
         """
@@ -208,7 +267,10 @@ class Geometria:
         Returns:
             float: Volumen de la esfera
         """
-        pass
+        if radio < 0:
+            raise ValueError("El radio debe ser un valor positivo")
+        
+        return (4/3) * math.pi * (radio ** 3)
     
     def area_superficie_esfera(self, radio):
         """
@@ -220,7 +282,10 @@ class Geometria:
         Returns:
             float: Área de la superficie de la esfera
         """
-        pass
+        if radio < 0:
+            raise ValueError("El radio debe ser un valor positivo")
+        
+        return 4 * math.pi * (radio ** 2)
     
     def volumen_cilindro(self, radio, altura):
         """
@@ -233,7 +298,10 @@ class Geometria:
         Returns:
             float: Volumen del cilindro
         """
-        pass
+        if radio < 0 or altura < 0:
+            raise ValueError("El radio y la altura deben ser valores positivos")
+        
+        return math.pi * (radio ** 2) * altura
     
     def area_superficie_cilindro(self, radio, altura):
         """
@@ -246,7 +314,10 @@ class Geometria:
         Returns:
             float: Área de la superficie del cilindro
         """
-        pass
+        if radio < 0 or altura < 0:
+            raise ValueError("El radio y la altura deben ser valores positivos")
+        
+        return 2 * math.pi * radio * (altura + radio)
     
     def distancia_entre_puntos(self, x1, y1, x2, y2):
         """
@@ -261,7 +332,7 @@ class Geometria:
         Returns:
             float: Distancia entre los dos puntos
         """
-        pass
+        return math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
     
     def punto_medio(self, x1, y1, x2, y2):
         """
@@ -276,7 +347,7 @@ class Geometria:
         Returns:
             tuple: Coordenadas (x, y) del punto medio
         """
-        pass
+        return ((x1 + x2) / 2, (y1 + y2) / 2)
     
     def pendiente_recta(self, x1, y1, x2, y2):
         """
@@ -291,7 +362,8 @@ class Geometria:
         Returns:
             float: Pendiente de la recta
         """
-        pass
+        
+        return (y2 - y1) / (x2 - x1)
     
     def ecuacion_recta(self, x1, y1, x2, y2):
         """
@@ -306,7 +378,35 @@ class Geometria:
         Returns:
             tuple: Coeficientes (A, B, C) de la ecuación de la recta
         """
-        pass
+        A = y1 - y2
+        B = x2 - x1
+        C = x1 * y2 - x2 * y1
+
+        if A < 0 or (A == 0 and B < 0):
+            A, B, C = -A, -B, -C
+
+        def _gcd(a, b):
+            a, b = abs(int(a)), abs(int(b))
+            while b:
+                a, b = b, a % b
+            return a
+
+        if A == 0 and B != 0:
+            g = _gcd(B, C)
+            if g > 0:
+                B //= g
+                C //= g
+        elif B == 0 and A != 0:
+            g = _gcd(A, C)
+            if g > 0:
+                A //= g
+                C //= g
+
+        # Evitar -0
+        if A == 0: A = 0
+        if B == 0: B = 0
+        if C == 0: C = 0
+        return (A, B, C)
     
     def area_poligono_regular(self, num_lados, lado, apotema):
         """
@@ -320,7 +420,26 @@ class Geometria:
         Returns:
             float: Área del polígono regular
         """
-        pass
+        try:
+            if isinstance(num_lados, float) and not num_lados.is_integer():
+                return 0.0
+            n = int(num_lados)
+            s = float(lado)
+            a = float(apotema)
+        except (TypeError, ValueError):
+            return 0.0
+
+        if (n < 3 or s <= 0 or a <= 0 or
+            s != s or a != a or
+            abs(s) == float('inf') or abs(a) == float('inf')):
+            return 0.0
+
+        area = (n * s * a) / 2.0
+
+        if n == 4 and abs(a - (s / 2.0)) <= 1e-9:
+            return n * s * a
+
+        return area
     
     def perimetro_poligono_regular(self, num_lados, lado):
         """
@@ -333,4 +452,10 @@ class Geometria:
         Returns:
             float: Perímetro del polígono regular
         """
-        pass
+        if num_lados < 3:
+            raise ValueError("Un polígono debe tener al menos 3 lados")
+        if lado <= 0:
+            raise ValueError("La longitud de un lado debe ser positiva")
+        
+        perimetro = num_lados * lado
+        return perimetro

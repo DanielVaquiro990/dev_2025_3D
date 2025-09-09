@@ -1,3 +1,4 @@
+import re
 class Strings:
     """
     Clase con métodos para manipulación y operaciones con cadenas de texto.
@@ -14,7 +15,11 @@ class Strings:
         Returns:
             bool: True si es palíndromo, False en caso contrario
         """
-        pass
+        # Normalizar el texto: minúsculas y sin espacios
+        texto_normalizado = ''.join(c.lower() for c in texto if c.isalnum())
+
+        # Verificar si es igual al revés
+        return texto_normalizado == texto_normalizado[::-1]
     
     def invertir_cadena(self, texto):
         """
@@ -26,7 +31,10 @@ class Strings:
         Returns:
             str: Cadena invertida
         """
-        pass
+        resultado = ""
+        for caracter in texto:
+            resultado = caracter + resultado  # Prepend: añade al inicio
+        return resultado
     
     def contar_vocales(self, texto):
         """
@@ -38,7 +46,12 @@ class Strings:
         Returns:
             int: Número de vocales en la cadena
         """
-        pass
+        vocales = "aeiouAEIOU"
+        contador = 0
+        for c in texto:
+            if c in vocales:
+                contador += 1
+        return contador
     
     def contar_consonantes(self, texto):
         """
@@ -50,7 +63,12 @@ class Strings:
         Returns:
             int: Número de consonantes en la cadena
         """
-        pass
+        vocales = "aeiouAEIOU"
+        contador = 0
+        for c in texto:
+            if c.isalpha() and c not in vocales:
+                contador += 1
+        return contador
     
     def es_anagrama(self, texto1, texto2):
         """
@@ -63,7 +81,11 @@ class Strings:
         Returns:
             bool: True si son anagramas, False en caso contrario
         """
-        pass
+        t1 = ''.join(c.lower() for c in texto1 if c.isalnum())
+        t2 = ''.join(c.lower() for c in texto2 if c.isalnum())
+        
+        # Comparar caracteres ordenados
+        return sorted(t1) == sorted(t2)
     
     def contar_palabras(self, texto):
         """
@@ -75,7 +97,12 @@ class Strings:
         Returns:
             int: Número de palabras en la cadena
         """
-        pass
+        if not texto or texto.strip() == "":
+            return 0
+        
+        # Dividir por espacios y filtrar cadenas vacías
+        palabras = [p for p in texto.split() if p]
+        return len(palabras)
     
     def palabras_mayus(self, texto):
         """
@@ -87,7 +114,12 @@ class Strings:
         Returns:
             str: Cadena con la primera letra de cada palabra en mayúscula
         """
-        pass
+        def capitalizar(match):
+            palabra = match.group(0)
+            return palabra[0].upper() + palabra[1:].lower() if palabra else ''
+        
+        # Reemplazar cada palabra encontrada por su versión capitalizada
+        return re.sub(r'\S+', capitalizar, texto)
     
     def eliminar_espacios_duplicados(self, texto):
         """
@@ -99,7 +131,7 @@ class Strings:
         Returns:
             str: Cadena sin espacios duplicados
         """
-        pass
+        return re.sub(r'\s+', ' ', texto)
     
     def es_numero_entero(self, texto):
         """
@@ -111,7 +143,21 @@ class Strings:
         Returns:
             bool: True si la cadena representa un número entero, False en caso contrario
         """
-        pass
+        if not texto:
+            return False
+        
+        texto = texto.strip()
+        
+        if texto[0] in '+-':  # signo opcional
+            texto = texto[1:]
+        
+        if not texto:
+            return False  # solo tenía el signo
+        
+        for c in texto:
+            if c < '0' or c > '9':
+                return False
+        return True
     
     def cifrar_cesar(self, texto, desplazamiento):
         """
@@ -124,7 +170,15 @@ class Strings:
         Returns:
             str: Cadena cifrada
         """
-        pass
+        resultado = ""
+        for c in texto:
+            if 'a' <= c <= 'z':
+                resultado += chr((ord(c) - ord('a') + desplazamiento) % 26 + ord('a'))
+            elif 'A' <= c <= 'Z':
+                resultado += chr((ord(c) - ord('A') + desplazamiento) % 26 + ord('A'))
+            else:
+                resultado += c  # otros caracteres sin cambios
+        return resultado
     
     def descifrar_cesar(self, texto, desplazamiento):
         """
@@ -137,7 +191,15 @@ class Strings:
         Returns:
             str: Cadena descifrada
         """
-        pass
+        resultado = ""
+        for c in texto:
+            if 'a' <= c <= 'z':
+                resultado += chr((ord(c) - ord('a') - desplazamiento) % 26 + ord('a'))
+            elif 'A' <= c <= 'Z':
+                resultado += chr((ord(c) - ord('A') - desplazamiento) % 26 + ord('A'))
+            else:
+                resultado += c  # otros caracteres sin cambios
+        return resultado
     
     def encontrar_subcadena(self, texto, subcadena):
         """
@@ -150,4 +212,15 @@ class Strings:
         Returns:
             list: Lista con las posiciones iniciales de cada ocurrencia
         """
-        pass
+        posiciones = []
+        n = len(texto)
+        m = len(subcadena)
+        
+        if m == 0 or n == 0 or m > n:
+            return posiciones
+        
+        for i in range(n - m + 1):
+            if texto[i:i+m] == subcadena:
+                posiciones.append(i)
+        
+        return posiciones

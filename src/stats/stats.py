@@ -1,3 +1,4 @@
+import math
 class Stats:
     def promedio(self, numeros):
         """
@@ -12,7 +13,10 @@ class Stats:
         Ejemplo:
             promedio([1, 2, 3, 4, 5]) -> 3.0
         """
-        pass
+        if not numeros:
+            return 0  
+        
+        return sum(numeros) / len(numeros)
     
     def mediana(self, numeros):
         """
@@ -29,7 +33,17 @@ class Stats:
             mediana([1, 2, 3, 4, 5]) -> 3.0
             mediana([1, 2, 3, 4]) -> 2.5
         """
-        pass
+        if not numeros:
+            return 0  
+        
+        numeros_ordenados = sorted(numeros)
+        n = len(numeros_ordenados)
+        medio = n // 2
+        
+        if n % 2 == 0:  # cantidad par
+            return (numeros_ordenados[medio - 1] + numeros_ordenados[medio]) / 2
+        else:           # cantidad impar
+            return numeros_ordenados[medio]
     
     def moda(self, numeros):
         """
@@ -45,7 +59,27 @@ class Stats:
         Ejemplo:
             moda([1, 2, 2, 3, 3, 3]) -> 3
         """
-        pass
+        if not numeros:
+            return None  # lista vacía
+
+        contador = {}  # diccionario para contar ocurrencias
+
+        # Contar cada número
+        for num in numeros:
+            if num in contador:
+                contador[num] += 1
+            else:
+                contador[num] = 1
+
+        # Encontrar el número con mayor frecuencia
+        max_ocurrencias = -1
+        valor_moda = None
+        for num in numeros:  # recorremos en orden para respetar el primero en caso de empate
+            if contador[num] > max_ocurrencias:
+                max_ocurrencias = contador[num]
+                valor_moda = num
+
+        return valor_moda
     
     def desviacion_estandar(self, numeros):
         """
@@ -61,7 +95,16 @@ class Stats:
         Ejemplo:
             desviacion_estandar([1, 2, 3, 4, 5]) -> 1.41...
         """
-        pass
+        if not numeros:
+            return 0.0  # lista vacía
+
+        n = len(numeros)
+        media = sum(numeros) / n
+
+        suma_cuadrados = sum((x - media) ** 2 for x in numeros)
+
+        desviacion = math.sqrt(suma_cuadrados / n)
+        return desviacion
     
     def varianza(self, numeros):
         """
@@ -77,7 +120,12 @@ class Stats:
         Ejemplo:
             varianza([1, 2, 3, 4, 5]) -> 2.0
         """
-        pass
+        if not numeros:
+            return 0  # o None
+        
+        n = len(numeros)
+        media = sum(numeros) / n
+        return sum((x - media) ** 2 for x in numeros) / n
     
     def rango(self, numeros):
         """
@@ -92,4 +140,7 @@ class Stats:
         Ejemplo:
             rango([1, 5, 3, 9, 2]) -> 8
         """
-        pass
+        if not numeros:
+            return 0  # o None
+        return max(numeros) - min(numeros)
+        

@@ -14,7 +14,17 @@ class Magic:
         Returns:
             int: El n-ésimo número de Fibonacci
         """
-        pass
+        if n < 0:
+            raise ValueError("n debe ser un número entero no negativo")
+        elif n == 0:
+            return 0
+        elif n == 1:
+            return 1
+        
+        a, b = 0, 1
+        for _ in range(2, n + 1):
+            a, b = b, a + b
+        return b
     
     def secuencia_fibonacci(self, n):
         """
@@ -26,7 +36,15 @@ class Magic:
         Returns:
             list: Lista con los primeros n números de Fibonacci
         """
-        pass
+        if n <= 0:
+            return []
+        elif n == 1:
+            return [0]
+        
+        fib = [0, 1]
+        for _ in range(2, n):
+            fib.append(fib[-1] + fib[-2])
+        return fib
     
     def es_primo(self, n):
         """
@@ -38,7 +56,19 @@ class Magic:
         Returns:
             bool: True si n es primo, False en caso contrario
         """
-        pass
+        if n <= 1:
+            return False
+        if n <= 3:
+            return True
+        if n % 2 == 0 or n % 3 == 0:
+            return False
+        
+        i = 5
+        while i * i <= n:
+            if n % i == 0 or n % (i + 2) == 0:
+                return False
+            i += 6
+        return True
     
     def generar_primos(self, n):
         """
@@ -50,7 +80,11 @@ class Magic:
         Returns:
             list: Lista de números primos hasta n
         """
-        pass
+        primos = []
+        for num in range(2, n + 1):
+            if self.es_primo(num):
+                primos.append(num)
+        return primos
     
     def es_numero_perfecto(self, n):
         """
@@ -62,7 +96,17 @@ class Magic:
         Returns:
             bool: True si n es un número perfecto, False en caso contrario
         """
-        pass
+        if n < 2:
+            return False
+        
+        suma_divisores = 1  # 1 siempre es divisor propio
+        for i in range(2, int(n**0.5) + 1):
+            if n % i == 0:
+                suma_divisores += i
+                if i != n // i:
+                    suma_divisores += n // i
+        
+        return suma_divisores == n
     
     def triangulo_pascal(self, filas):
         """
@@ -74,7 +118,20 @@ class Magic:
         Returns:
             list: Lista de listas que representa el triángulo de Pascal
         """
-        pass
+        if filas <= 0:
+            return []
+        
+        triangulo = [[1]]
+        
+        for i in range(1, filas):
+            fila_anterior = triangulo[-1]
+            fila = [1]
+            for j in range(1, len(fila_anterior)):
+                fila.append(fila_anterior[j-1] + fila_anterior[j])
+            fila.append(1)
+            triangulo.append(fila)
+        
+        return triangulo
     
     def factorial(self, n):
         """
@@ -86,7 +143,12 @@ class Magic:
         Returns:
             int: El factorial de n
         """
-        pass
+        if n < 0:
+            raise ValueError("El factorial no está definido para números negativos")
+        resultado = 1
+        for i in range(2, n + 1):
+            resultado *= i
+        return resultado
     
     def mcd(self, a, b):
         """
@@ -99,7 +161,9 @@ class Magic:
         Returns:
             int: El máximo común divisor de a y b
         """
-        pass
+        while b != 0:
+            a, b = b, a % b
+        return abs(a)
     
     def mcm(self, a, b):
         """
@@ -112,7 +176,15 @@ class Magic:
         Returns:
             int: El mínimo común múltiplo de a y b
         """
-        pass
+        if a == 0 or b == 0:
+            return 0
+        return abs(a * b) // self.mcd(a, b)
+    
+    def mcd(self, a, b):
+        """Función auxiliar para calcular MCD usando el algoritmo de Euclides"""
+        while b != 0:
+            a, b = b, a % b
+        return abs(a)
     
     def suma_digitos(self, n):
         """
@@ -124,7 +196,12 @@ class Magic:
         Returns:
             int: La suma de los dígitos de n
         """
-        pass
+        n = abs(n)  # Para manejar números negativos
+        suma = 0
+        while n > 0:
+            suma += n % 10
+            n //= 10
+        return suma
     
     def es_numero_armstrong(self, n):
         """
@@ -136,7 +213,11 @@ class Magic:
         Returns:
             bool: True si n es un número de Armstrong, False en caso contrario
         """
-        pass
+        n_abs = abs(n)  # Para manejar negativos de forma consistente
+        digitos = [int(d) for d in str(n_abs)]
+        potencia = len(digitos)
+        suma = sum(d ** potencia for d in digitos)
+        return suma == n_abs
     
     def es_cuadrado_magico(self, matriz):
         """
@@ -148,4 +229,26 @@ class Magic:
         Returns:
             bool: True si es un cuadrado mágico, False en caso contrario
         """
-        pass
+        n = len(matriz)
+        if n == 0 or any(len(fila) != n for fila in matriz):
+            return False  # No es cuadrada
+        
+        suma_objetivo = sum(matriz[0])  # Suma de la primera fila
+        
+        # Verificar filas
+        for fila in matriz:
+            if sum(fila) != suma_objetivo:
+                return False
+        
+        # Verificar columnas
+        for j in range(n):
+            if sum(matriz[i][j] for i in range(n)) != suma_objetivo:
+                return False
+        
+        # Verificar diagonales
+        if sum(matriz[i][i] for i in range(n)) != suma_objetivo:
+            return False
+        if sum(matriz[i][n-1-i] for i in range(n)) != suma_objetivo:
+            return False
+        
+        return True
